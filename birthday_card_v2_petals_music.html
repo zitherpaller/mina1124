@@ -1,0 +1,380 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.card-wrap{max-width:680px;margin:0 auto;padding:16px;font-family:'Lato',sans-serif;position:relative}
+.petal-canvas{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;border-radius:24px}
+.card{background:#fff5f8;border-radius:24px;overflow:hidden;border:1.5px solid #f7c6d8;position:relative}
+.hearts-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.h-dot{position:absolute;font-size:14px;opacity:.15;animation:floatHeart 8s ease-in-out infinite;color:#d94f7c}
+@keyframes floatHeart{0%,100%{transform:translateY(0) scale(1);opacity:.15}50%{transform:translateY(-18px) scale(1.15);opacity:.25}}
+.card-header{background:linear-gradient(135deg,#f7a8c4 0%,#ee6fa0 60%,#d94f7c 100%);padding:32px 24px 24px;text-align:center;position:relative;z-index:1}
+.header-tag{display:inline-block;background:rgba(255,255,255,.25);color:#fff;font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:14px;border:1px solid rgba(255,255,255,.4)}
+.card-title{font-family:'Playfair Display',serif;color:#fff;font-size:38px;line-height:1.15;font-weight:700;margin-bottom:6px}
+.card-subtitle{color:rgba(255,255,255,.88);font-size:15px;font-family:'Playfair Display',serif;font-style:italic}
+.name-editor-row{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:6px}
+.name-display{font-family:'Playfair Display',serif;font-style:italic;color:rgba(255,255,255,.92);font-size:15px;cursor:pointer;border-bottom:1px dashed rgba(255,255,255,.5)}
+.name-input{font-family:'Playfair Display',serif;font-style:italic;font-size:15px;color:#6b2048;border:1.5px solid #f4bbd4;border-radius:8px;padding:3px 10px;outline:none;display:none;width:160px;background:#fff}
+.confetti-row{margin-top:16px;display:flex;justify-content:center;gap:10px;font-size:20px}
+
+.music-bar{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:40px;padding:8px 14px;display:flex;align-items:center;gap:10px;margin:14px auto 0;width:fit-content;max-width:340px}
+.music-btn{background:rgba(255,255,255,.3);border:none;border-radius:50%;width:32px;height:32px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;flex-shrink:0;transition:background .2s}
+.music-btn:hover{background:rgba(255,255,255,.5)}
+.music-info{flex:1;min-width:0}
+.music-title{color:#fff;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.music-sub{color:rgba(255,255,255,.75);font-size:11px}
+.music-upload-btn{background:rgba(255,255,255,.22);border:1px dashed rgba(255,255,255,.6);border-radius:20px;color:#fff;font-size:11px;padding:4px 10px;cursor:pointer;white-space:nowrap;transition:background .2s}
+.music-upload-btn:hover{background:rgba(255,255,255,.38)}
+.music-progress{width:100%;height:3px;background:rgba(255,255,255,.25);border-radius:2px;margin-top:4px;cursor:pointer;position:relative}
+.music-progress-fill{height:100%;background:#fff;border-radius:2px;width:0%;transition:width .5s linear;pointer-events:none}
+
+.photo-section{padding:24px 20px 8px;position:relative;z-index:1}
+.photo-section-title{font-family:'Playfair Display',serif;font-style:italic;color:#b83068;font-size:15px;text-align:center;margin-bottom:14px}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.photo-card{border-radius:14px;overflow:hidden;aspect-ratio:1;position:relative;cursor:pointer;border:2.5px solid #f7c6d8;transition:transform .22s,border-color .22s;background:#fce4ef}
+.photo-card:hover{transform:scale(1.05) rotate(-1deg);border-color:#d94f7c;z-index:5}
+.photo-card.wide{grid-column:span 2;aspect-ratio:2/1}
+.photo-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#fce4ef 0%,#f9b8d3 100%);color:#c4567a;gap:6px;padding:8px;text-align:center}
+.photo-placeholder svg{width:30px;height:30px;opacity:.5}
+.photo-placeholder span{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#c4567a;opacity:.75}
+.photo-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(180,40,80,.7) 0%,transparent 55%);opacity:0;transition:opacity .22s;display:flex;align-items:flex-end;padding:10px}
+.photo-card:hover .photo-overlay{opacity:1}
+.photo-overlay-text{color:#fff;font-size:11px;font-weight:700;letter-spacing:.6px}
+.upload-hint{text-align:center;font-size:11px;color:#d98aaf;margin-top:8px;font-style:italic}
+
+.message-section{padding:20px 24px;position:relative;z-index:1}
+.message-bubble{background:#fff;border-radius:18px;border:1.5px solid #f4bbd4;padding:20px 22px;position:relative}
+.message-bubble::before{content:'\201C';font-family:'Playfair Display',serif;font-size:64px;color:#f4bbd4;position:absolute;top:-8px;left:14px;line-height:1}
+.message-text{font-family:'Playfair Display',serif;font-style:italic;color:#6b2048;font-size:16px;line-height:1.75;padding-top:18px;cursor:pointer;transition:color .2s}
+.message-text:hover{color:#d94f7c}
+.message-edit-hint{font-size:11px;color:#d98aaf;margin-top:8px;text-align:right;font-style:italic}
+
+.edit-modal-bg{display:none;position:absolute;inset:0;background:rgba(90,20,50,.45);z-index:100;align-items:center;justify-content:center;min-height:300px}
+.edit-modal-bg.open{display:flex}
+.edit-modal{background:#fff;border-radius:18px;padding:24px;width:90%;max-width:420px;border:1.5px solid #f4bbd4}
+.edit-modal h3{font-family:'Playfair Display',serif;color:#d94f7c;font-size:18px;margin-bottom:12px}
+.edit-modal textarea{width:100%;border:1.5px solid #f4bbd4;border-radius:10px;padding:12px;font-family:'Playfair Display',serif;font-style:italic;font-size:15px;color:#6b2048;resize:vertical;min-height:120px;outline:none}
+.modal-btns{display:flex;gap:10px;margin-top:14px;justify-content:flex-end}
+.btn-cancel{padding:8px 18px;border-radius:8px;border:1.5px solid #f4bbd4;background:#fff;color:#b83068;font-size:14px;cursor:pointer}
+.btn-save{padding:8px 20px;border-radius:8px;border:none;background:linear-gradient(135deg,#ee6fa0,#d94f7c);color:#fff;font-size:14px;font-weight:700;cursor:pointer}
+
+.wishes-section{padding:4px 20px 16px;z-index:1;position:relative}
+.wishes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.wish-pill{background:#fff;border:1.5px solid #f4bbd4;border-radius:50px;padding:7px 6px;text-align:center;font-size:12px;color:#b83068;font-weight:700;cursor:pointer;transition:background .18s,transform .18s;user-select:none}
+.wish-pill:hover{background:#fce4ef;border-color:#d94f7c;transform:translateY(-2px)}
+.wish-pill.selected{background:linear-gradient(135deg,#f7a8c4,#d94f7c);color:#fff;border-color:#d94f7c}
+
+.card-footer{background:linear-gradient(135deg,#f7a8c4 0%,#ee6fa0 50%,#d94f7c 100%);padding:18px 24px;text-align:center;position:relative;z-index:1}
+.footer-text{color:#fff;font-family:'Playfair Display',serif;font-size:15px;font-style:italic;opacity:.92}
+.heart-btn{background:rgba(255,255,255,.22);border:1.5px solid rgba(255,255,255,.4);color:#fff;font-size:22px;width:48px;height:48px;border-radius:50%;cursor:pointer;margin:12px auto 0;display:flex;align-items:center;justify-content:center;transition:background .2s,transform .2s}
+.heart-btn:hover{background:rgba(255,255,255,.38);transform:scale(1.1)}
+@keyframes heartBoom{0%{transform:scale(1)}40%{transform:scale(1.55)}70%{transform:scale(.9)}100%{transform:scale(1.12)}}
+.heart-btn.boom{animation:heartBoom .5s ease forwards}
+
+@media(max-width:480px){
+  .card-title{font-size:28px}
+  .photo-grid{grid-template-columns:repeat(2,1fr)}
+  .photo-card.wide{grid-column:span 2}
+  .wishes-grid{grid-template-columns:repeat(2,1fr)}
+  .message-text{font-size:14px}
+  .music-bar{max-width:100%}
+}
+</style>
+
+<div class="card-wrap">
+  <canvas class="petal-canvas" id="petalCanvas"></canvas>
+
+  <div class="edit-modal-bg" id="editModal">
+    <div class="edit-modal">
+      <h3>Edit your message</h3>
+      <textarea id="msgTextarea"></textarea>
+      <div class="modal-btns">
+        <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+        <button class="btn-save" onclick="saveMessage()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <div class="card-header">
+      <div class="header-tag">Happy Birthday</div>
+      <div class="card-title">To My Love</div>
+      <div class="name-editor-row">
+        <span class="name-display" id="nameDisplay" onclick="editName()">for you, my dearest</span>
+        <input class="name-input" id="nameInput" type="text" maxlength="28" onblur="saveName()" onkeydown="if(event.key==='Enter')saveName()" placeholder="Her name…"/>
+      </div>
+      <div class="confetti-row">
+        <span>🎂</span><span>🌸</span><span>✨</span><span>💐</span><span>🎀</span>
+      </div>
+
+      <div class="music-bar">
+        <button class="music-btn" id="playBtn" onclick="togglePlay()" title="Play / Pause">▶</button>
+        <div class="music-info">
+          <div class="music-title" id="musicTitle">No song loaded</div>
+          <div class="music-progress" id="progressBar" onclick="seekMusic(event)">
+            <div class="music-progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+        <label class="music-upload-btn" title="Upload your song">
+          + Song
+          <input type="file" accept="audio/*" style="display:none" onchange="loadMusic(event)"/>
+        </label>
+      </div>
+    </div>
+
+    <div class="photo-section">
+      <div class="photo-section-title">our favourite moments</div>
+      <div class="photo-grid" id="photoGrid">
+        <div class="photo-card wide" onclick="triggerUpload(0)" title="Click to add photo">
+          <div class="photo-placeholder" id="ph0">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Add photo</span>
+          </div>
+          <div class="photo-overlay"><span class="photo-overlay-text">Our best day</span></div>
+        </div>
+        <div class="photo-card" onclick="triggerUpload(1)" title="Click to add photo">
+          <div class="photo-placeholder" id="ph1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Add photo</span>
+          </div>
+          <div class="photo-overlay"><span class="photo-overlay-text">I love you</span></div>
+        </div>
+        <div class="photo-card" onclick="triggerUpload(2)" title="Click to add photo">
+          <div class="photo-placeholder" id="ph2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Add photo</span>
+          </div>
+          <div class="photo-overlay"><span class="photo-overlay-text">Forever us</span></div>
+        </div>
+        <div class="photo-card" onclick="triggerUpload(3)" title="Click to add photo">
+          <div class="photo-placeholder" id="ph3">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Add photo</span>
+          </div>
+          <div class="photo-overlay"><span class="photo-overlay-text">You & me</span></div>
+        </div>
+        <div class="photo-card" onclick="triggerUpload(4)" title="Click to add photo">
+          <div class="photo-placeholder" id="ph4">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Add photo</span>
+          </div>
+          <div class="photo-overlay"><span class="photo-overlay-text">My everything</span></div>
+        </div>
+      </div>
+      <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="handleUpload(event)"/>
+      <p class="upload-hint">Click any frame to add your photos</p>
+    </div>
+
+    <div class="message-section">
+      <div class="message-bubble">
+        <p class="message-text" id="msgText" onclick="openModal()" title="Click to edit">
+          On your birthday, I want you to know that every moment with you feels like a gift. You make the ordinary feel magical and the hard days feel lighter. You are my favourite adventure, my safest place, and the best thing that ever happened to me. Happy birthday, my love — the world is so much brighter with you in it.
+        </p>
+        <p class="message-edit-hint">Click to personalise ✏️</p>
+      </div>
+    </div>
+
+    <div class="wishes-section">
+      <div class="wishes-grid">
+        <div class="wish-pill" onclick="toggleWish(this)">Love you always</div>
+        <div class="wish-pill" onclick="toggleWish(this)">Dream big</div>
+        <div class="wish-pill" onclick="toggleWish(this)">Stay radiant</div>
+        <div class="wish-pill" onclick="toggleWish(this)">Keep smiling</div>
+        <div class="wish-pill" onclick="toggleWish(this)">Forever mine</div>
+        <div class="wish-pill" onclick="toggleWish(this)">Endless joy</div>
+      </div>
+    </div>
+
+    <div class="card-footer">
+      <p class="footer-text">Made with all the love in my heart, just for you</p>
+      <button class="heart-btn" id="heartBtn" onclick="sendLove()" title="Send love">💗</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let currentUpload = 0;
+let audio = null;
+let isPlaying = false;
+let progressTimer = null;
+
+function triggerUpload(idx) {
+  currentUpload = idx;
+  document.getElementById('fileInput').click();
+}
+function handleUpload(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const ph = document.getElementById('ph' + currentUpload);
+    ph.innerHTML = '';
+    ph.style.background = 'none';
+    const img = document.createElement('img');
+    img.src = ev.target.result;
+    img.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block;';
+    ph.appendChild(img);
+  };
+  reader.readAsDataURL(file);
+  e.target.value = '';
+}
+
+function loadMusic(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  if (audio) { audio.pause(); audio = null; isPlaying = false; }
+  const url = URL.createObjectURL(file);
+  audio = new Audio(url);
+  audio.addEventListener('timeupdate', updateProgress);
+  audio.addEventListener('ended', () => { isPlaying = false; document.getElementById('playBtn').textContent = '▶'; updateProgress(); });
+  document.getElementById('musicTitle').textContent = file.name.replace(/\.[^.]+$/, '');
+  document.getElementById('progressFill').style.width = '0%';
+  togglePlay();
+}
+function togglePlay() {
+  if (!audio) return;
+  if (isPlaying) {
+    audio.pause();
+    isPlaying = false;
+    document.getElementById('playBtn').textContent = '▶';
+  } else {
+    audio.play();
+    isPlaying = true;
+    document.getElementById('playBtn').textContent = '⏸';
+  }
+}
+function updateProgress() {
+  if (!audio || !audio.duration) return;
+  const pct = (audio.currentTime / audio.duration) * 100;
+  document.getElementById('progressFill').style.width = pct.toFixed(1) + '%';
+}
+function seekMusic(e) {
+  if (!audio || !audio.duration) return;
+  const bar = document.getElementById('progressBar');
+  const rect = bar.getBoundingClientRect();
+  const pct = (e.clientX - rect.left) / rect.width;
+  audio.currentTime = pct * audio.duration;
+}
+
+function openModal() {
+  document.getElementById('msgTextarea').value = document.getElementById('msgText').innerText;
+  document.getElementById('editModal').classList.add('open');
+}
+function closeModal() { document.getElementById('editModal').classList.remove('open'); }
+function saveMessage() {
+  const val = document.getElementById('msgTextarea').value.trim();
+  if (val) document.getElementById('msgText').innerText = val;
+  closeModal();
+}
+function editName() {
+  const d = document.getElementById('nameDisplay'), i = document.getElementById('nameInput');
+  i.value = d.innerText === 'for you, my dearest' ? '' : d.innerText;
+  d.style.display = 'none'; i.style.display = 'inline-block'; i.focus();
+}
+function saveName() {
+  const d = document.getElementById('nameDisplay'), i = document.getElementById('nameInput');
+  d.innerText = i.value.trim() || 'for you, my dearest';
+  i.style.display = 'none'; d.style.display = 'inline';
+}
+function toggleWish(el) { el.classList.toggle('selected'); }
+
+let heartBusy = false;
+function sendLove() {
+  if (heartBusy) return;
+  heartBusy = true;
+  const btn = document.getElementById('heartBtn');
+  btn.classList.add('boom');
+  setTimeout(() => { btn.classList.remove('boom'); heartBusy = false; }, 520);
+  launchConfetti();
+}
+function launchConfetti() {
+  const emojis = ['💗','🌸','✨','💖','🎀','💝','🌷'];
+  const container = document.querySelector('.card-footer');
+  container.style.position = 'relative';
+  for (let i = 0; i < 7; i++) {
+    setTimeout(() => {
+      const el = document.createElement('div');
+      el.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      el.style.cssText = `position:absolute;font-size:${14+Math.random()*14}px;left:${Math.random()*100}%;bottom:0;pointer-events:none;z-index:10;animation:confettiFly 1.2s ease-out forwards`;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 1300);
+    }, i*80);
+  }
+}
+
+const dynStyle = document.createElement('style');
+dynStyle.textContent = `@keyframes confettiFly{0%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(-90px) scale(.5);opacity:0}}`;
+document.head.appendChild(dynStyle);
+
+const bg = document.getElementById('heartsBg');
+const hArr = ['♥','♥','·','✦','·'];
+for (let i = 0; i < 16; i++) {
+  const h = document.createElement('div');
+  h.className = 'h-dot';
+  h.textContent = hArr[Math.floor(Math.random()*hArr.length)];
+  h.style.cssText = `left:${Math.random()*96}%;top:${Math.random()*96}%;font-size:${10+Math.random()*12}px;animation-delay:${Math.random()*6}s;animation-duration:${5+Math.random()*5}s`;
+  bg.appendChild(h);
+}
+
+(function petalSystem() {
+  const canvas = document.getElementById('petalCanvas');
+  const wrap = document.querySelector('.card-wrap');
+  const ctx = canvas.getContext('2d');
+  const petalColors = ['#f7a8c4','#ee6fa0','#d94f7c','#fce4ef','#f4bbd4','#ffb6c8'];
+  let petals = [];
+  let W, H;
+
+  function resize() {
+    W = wrap.offsetWidth; H = wrap.offsetHeight;
+    canvas.width = W; canvas.height = H;
+  }
+
+  function randomPetal() {
+    return {
+      x: Math.random() * W,
+      y: -20,
+      r: 6 + Math.random() * 8,
+      speed: 1.2 + Math.random() * 1.8,
+      drift: (Math.random() - 0.5) * 1.2,
+      spin: (Math.random() - 0.5) * 0.06,
+      angle: Math.random() * Math.PI * 2,
+      color: petalColors[Math.floor(Math.random() * petalColors.length)],
+      opacity: 0.55 + Math.random() * 0.35,
+      wobble: Math.random() * Math.PI * 2,
+      wobbleSpeed: 0.02 + Math.random() * 0.02
+    };
+  }
+
+  function drawPetal(p) {
+    ctx.save();
+    ctx.globalAlpha = p.opacity;
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.angle);
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, p.r * 0.55, p.r, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function tick() {
+    resize();
+    ctx.clearRect(0, 0, W, H);
+    if (petals.length < 38) petals.push(randomPetal());
+    petals.forEach(p => {
+      p.y += p.speed;
+      p.wobble += p.wobbleSpeed;
+      p.x += p.drift + Math.sin(p.wobble) * 0.7;
+      p.angle += p.spin;
+      drawPetal(p);
+    });
+    petals = petals.filter(p => p.y < H + 30);
+    requestAnimationFrame(tick);
+  }
+
+  resize();
+  tick();
+})();
+</script>
